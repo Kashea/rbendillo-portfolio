@@ -12,6 +12,13 @@ export const reelsTab = "https://www.facebook.com/profile.php?id=61596426017464&
 
 export const lessons: Lesson[] = [
   {
+    day: 3,
+    title: "How do you evaluate a RAG chatbot?",
+    date: "2026-11-25",
+    url: "https://www.facebook.com/reel/1948244869473826",
+    resource: "https://github.com/vibrantlabsai/ragas",
+  },
+  {
     day: 2,
     title: "Agent or chain: when is an agent the wrong call?",
     date: "2026-11-24",
