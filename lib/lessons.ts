@@ -12,6 +12,13 @@ export const reelsTab = "https://www.facebook.com/profile.php?id=61596426017464&
 
 export const lessons: Lesson[] = [
   {
+    day: 4,
+    title: "How do you defend against prompt injection?",
+    date: "2026-12-05",
+    url: "https://www.facebook.com/reel/1011784348143373",
+    resource: "https://github.com/dair-ai/Prompt-Engineering-Guide",
+  },
+  {
     day: 3,
     title: "How do you evaluate a RAG chatbot?",
     date: "2026-11-25",
