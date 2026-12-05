@@ -570,7 +570,7 @@ function Panel({ open, select }: { open: string; select: (o: Open) => void }) {
                 <a href={l.url} target="_blank" rel="noreferrer" className="group flex items-start justify-between gap-3">
                   <span>
                     <span className="jv-mono block text-[0.66rem] text-fire">
-                      {l.day ? `DAY ${l.day}/100` : "REEL"} · {l.date}
+                      {l.day ? `${l.series === "fde" ? "FDE " : ""}DAY ${l.day}/100` : "REEL"} · {l.date}
                     </span>
                     <span className="mt-0.5 block group-hover:text-fire">{l.title}</span>
                   </span>

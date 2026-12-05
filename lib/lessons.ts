@@ -2,6 +2,7 @@
 // Updated after every post: add the new reel at the top with its direct /reel/ link.
 export type Lesson = {
   day: number | null; // topic-bank day; null for reels outside the 100-day series
+  series?: "ai" | "fde"; // "fde" = 100-day Forward Deployed Engineer roadmap; default "ai"
   title: string;
   date: string; // YYYY-MM-DD, Philippine time
   url: string; // direct link to the reel
@@ -11,6 +12,14 @@ export type Lesson = {
 export const reelsTab = "https://www.facebook.com/profile.php?id=61596426017464&sk=reels_tab";
 
 export const lessons: Lesson[] = [
+  {
+    day: 1,
+    series: "fde",
+    title: "What is a Forward Deployed Engineer?",
+    date: "2026-12-05",
+    url: "https://www.facebook.com/reel/1161669279609370",
+    resource: "https://anthropic.skilljar.com/",
+  },
   {
     day: 4,
     title: "How do you defend against prompt injection?",
