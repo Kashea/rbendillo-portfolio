@@ -13,6 +13,21 @@ export const reelsTab = "https://www.facebook.com/profile.php?id=61596426017464&
 
 export const lessons: Lesson[] = [
   {
+    day: 2,
+    series: "fde",
+    title: "My 6-phase map",
+    date: "2026-12-06",
+    url: "https://www.facebook.com/reel/1162868576296875",
+    resource: "https://github.com/anthropics/claude-cookbooks",
+  },
+  {
+    day: 5,
+    title: "Bias vs variance",
+    date: "2026-12-06",
+    url: "https://www.facebook.com/reel/2617872888618274",
+    resource: "https://github.com/microsoft/ML-For-Beginners",
+  },
+  {
     day: 1,
     series: "fde",
     title: "What is a Forward Deployed Engineer?",
