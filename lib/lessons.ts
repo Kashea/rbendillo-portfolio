@@ -13,6 +13,21 @@ export const reelsTab = "https://www.facebook.com/profile.php?id=61596426017464&
 
 export const lessons: Lesson[] = [
   {
+    day: 6,
+    title: "Keyword, vector or both?",
+    date: "2026-12-07",
+    url: "https://www.facebook.com/reel/1417295013558826",
+    resource: "https://github.com/NirDiamant/RAG_Techniques",
+  },
+  {
+    day: 3,
+    series: "fde",
+    title: "Tickets vs outcomes",
+    date: "2026-12-07",
+    url: "https://www.facebook.com/reel/1571470701451578",
+    resource: "https://basecamp.com/shapeup",
+  },
+  {
     day: 2,
     series: "fde",
     title: "My 6-phase map",
