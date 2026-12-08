@@ -13,6 +13,21 @@ export const reelsTab = "https://www.facebook.com/profile.php?id=61596426017464&
 
 export const lessons: Lesson[] = [
   {
+    day: 7,
+    title: "What runs an AI agent?",
+    date: "2026-12-08",
+    url: "https://www.facebook.com/reel/1065079246620485",
+    resource: "https://github.com/huggingface/agents-course",
+  },
+  {
+    day: 4,
+    series: "fde",
+    title: "The six-step loop",
+    date: "2026-12-08",
+    url: "https://www.facebook.com/reel/1961079015270767",
+    resource: "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+  },
+  {
     day: 6,
     title: "Keyword, vector or both?",
     date: "2026-12-07",
