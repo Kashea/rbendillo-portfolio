@@ -16,7 +16,7 @@ export const lessons: Lesson[] = [
     day: 7,
     title: "What runs an AI agent?",
     date: "2026-12-08",
-    url: "https://www.facebook.com/reel/1065079246620485",
+    url: "https://www.facebook.com/reel/1861431795205002",
     resource: "https://github.com/huggingface/agents-course",
   },
   {
