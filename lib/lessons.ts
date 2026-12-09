@@ -13,6 +13,21 @@ export const reelsTab = "https://www.facebook.com/profile.php?id=61596426017464&
 
 export const lessons: Lesson[] = [
   {
+    day: 8,
+    title: "Is your AI judge fair?",
+    date: "2026-12-09",
+    url: "https://www.facebook.com/reel/2289233334976380",
+    resource: "https://github.com/openai/openai-cookbook",
+  },
+  {
+    day: 5,
+    series: "fde",
+    title: "My four gaps",
+    date: "2026-12-09",
+    url: "https://www.facebook.com/reel/1881406799712677",
+    resource: "https://github.com/microsoft/mcp-for-beginners",
+  },
+  {
     day: 7,
     title: "What runs an AI agent?",
     date: "2026-12-08",
