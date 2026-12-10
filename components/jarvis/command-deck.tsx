@@ -246,7 +246,7 @@ export function CommandDeck({ initial = null }: { initial?: Open }) {
           </p>
           <p className="jv-mono mt-5 text-[0.7rem] text-fire">{site.eyebrow}</p>
           <h1 className="mt-2 font-serif text-[clamp(2rem,3.1vw,2.6rem)] leading-[1.02] tracking-[-0.02em]">
-            {site.headline[0]} <span className="text-accent">{site.headline[1]}</span> {site.headline[2]}
+            {site.headline[0]} <span className="glow-text">{site.headline[1]}</span> {site.headline[2]}
           </h1>
           <p className="mt-3 text-sm font-semibold">
             {site.short} <span className="text-muted">· {site.role}</span>

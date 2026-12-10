@@ -394,3 +394,105 @@ body {
   .jv-num { font-size: 13px; }
   .jv-tele { display: none; }
 }
+
+/* ---------- Motion polish (adapted from motionsites.ai patterns) ---------- */
+
+/* Glowing gradient accent words: gradient clipped to the text plus a soft
+   drop-shadow halo; the gradient drifts slowly. Used by .font-serif em and
+   .glow-text (hero accent). */
+:root {
+  --glow-a: #007a8c;
+  --glow-b: #3a8fd6;
+  --glow-c: #a35a00;
+  --glow-halo: rgba(0, 122, 140, 0.18);
+}
+.dark {
+  --glow-a: #00e5ff;
+  --glow-b: #f4fbff;
+  --glow-c: #ffb020;
+  --glow-halo: rgba(0, 229, 255, 0.35);
+}
+.font-serif em,
+.glow-text {
+  background-image: linear-gradient(100deg, var(--glow-a) 0%, var(--glow-b) 45%, var(--glow-c) 75%, var(--glow-a) 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 18px var(--glow-halo));
+  padding-right: 0.04em; /* keep italic-free overhang from clipping */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .font-serif em,
+  .glow-text {
+    animation: gradient-shift 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes gradient-shift {
+  to { background-position: 100% 50%; }
+}
+
+/* Shimmer sweep across primary buttons on hover. */
+.btn-shine,
+.jv-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--accent) 82%, #000) 0%, var(--accent) 70%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 8px 24px -10px var(--accent);
+}
+.btn-shine::after,
+.jv-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-shine:hover::after,
+  .jv-btn-primary:hover::after {
+    animation: shimmer 0.9s ease-out;
+  }
+}
+@keyframes shimmer {
+  to { transform: translateX(120%); }
+}
+
+/* Project card hover glow. */
+.card-glow {
+  transition: transform 0.3s var(--ease-out-expo), border-color 0.3s, box-shadow 0.4s;
+}
+.card-glow:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 24px 60px -28px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* Infinite marquee (toolkit strip). Content is duplicated once; -50% loops it. */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee-x 60s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { flex-wrap: wrap; width: auto; }
+  .marquee-track [aria-hidden="true"] { display: none; }
+}
+@keyframes marquee-x {
+  to { transform: translateX(-50%); }
+}

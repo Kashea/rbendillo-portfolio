@@ -37,7 +37,7 @@ export function Chip({ children, className }: { children: React.ReactNode; class
 }
 
 const btn = {
-  primary: "bg-accent text-accent-ink hover:brightness-110",
+  primary: "btn-shine bg-accent text-accent-ink hover:brightness-110",
   secondary: "border border-border text-fg hover:border-fg/40 hover:bg-surface",
 };
 

@@ -10,7 +10,7 @@ export function ProjectCard({ project, wide }: { project: Project; wide?: boolea
     <Link
       href={`/work/${project.slug}`}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[14px] border border-border bg-surface transition-[transform,border-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-fg/25",
+        "card-glow group relative flex h-full flex-col overflow-hidden rounded-[14px] border border-border bg-surface hover:-translate-y-1 hover:border-fg/25",
         wide && "lg:flex-row",
       )}
     >

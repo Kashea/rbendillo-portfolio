@@ -236,6 +236,19 @@ export function Stack() {
           }
           lede="Consolidated from shipped work, with growing areas marked as growing."
         />
+        <div className="marquee mb-10 overflow-hidden py-1" aria-label="Toolkit at a glance">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <ul key={copy} className="flex shrink-0 gap-2" aria-hidden={copy === 1 ? "true" : undefined}>
+                {skills.flatMap((g) => g.items).map((s, k) => (
+                  <li key={`${s}-${k}`}>
+                    <Chip className="whitespace-nowrap bg-surface text-fg/85">{s}</Chip>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
         <div className="grid border-t border-border">
           {skills.map((g, i) => (
             <Reveal key={g.group} delay={i * 0.03}>
