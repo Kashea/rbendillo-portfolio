@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CountUp } from "@/components/fx/text-fx";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -256,7 +257,9 @@ export function CommandDeck({ initial = null }: { initial?: Open }) {
           <dl className="mt-5 grid grid-cols-2 gap-2">
             {site.proof.map((p) => (
               <div key={p.label} className="jv-stat">
-                <dd className="font-serif text-2xl leading-none text-fg">{p.value}</dd>
+                <dd className="font-serif text-2xl leading-none text-fg">
+                  <CountUp value={p.value} />
+                </dd>
                 <dt className="mt-1 text-[0.68rem] leading-snug text-muted">{p.label}</dt>
               </div>
             ))}

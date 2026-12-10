@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { Scramble } from "@/components/fx/text-fx";
 
 export const cn = (...i: ClassValue[]) => twMerge(clsx(i));
 
@@ -14,7 +15,7 @@ export function SectionHeader({ index, title, lede }: { index: string; title: Re
     <div className="mb-12 grid gap-4 md:mb-16 md:grid-cols-12 md:items-end">
       <div className="md:col-span-7">
         <p className="label mb-4">
-          <span className="text-accent">{index}</span> <span aria-hidden>/</span>
+          <Scramble className="text-accent" text={index} /> <span aria-hidden>/</span>
         </p>
         <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">{title}</h2>
       </div>

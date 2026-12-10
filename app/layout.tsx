@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { ConsoleSignature } from "@/components/console-signature";
+import { SmoothScroll } from "@/components/fx/motion-fx";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <ConsoleSignature />
+        <SmoothScroll />
       </body>
     </html>
   );

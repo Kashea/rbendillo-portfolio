@@ -9,13 +9,15 @@ import {
   featured,
   identity,
   listed,
-  protocol,
   site,
   skills,
   type Role,
 } from "@/lib/content";
 import { ButtonLink, Chip, Container, SectionHeader } from "@/components/ui";
 import { Reveal } from "@/components/motion";
+import { ProtocolFlight } from "@/components/fx/protocol-flight";
+import { Magnetic, ScrubText, WordsRise } from "@/components/fx/text-fx";
+import { TiltCard } from "@/components/fx/motion-fx";
 import { ProjectCard } from "@/components/project-card";
 import { CopyEmail } from "@/components/copy-email";
 import { PeregrineMark } from "@/components/peregrine-mark";
@@ -26,7 +28,7 @@ const pad = "py-[clamp(5rem,12vw,9rem)]";
 export function Work() {
   const [lead, ...rest] = featured;
   return (
-    <section id="work" className={pad}>
+    <section id="work" className={`${pad} overflow-x-clip`}>
       <Container>
         <SectionHeader
           index="01"
@@ -39,14 +41,14 @@ export function Work() {
         />
         <div className="grid gap-5 lg:grid-cols-3">
           {lead && (
-            <Reveal className="lg:col-span-3">
+            <TiltCard className="lg:col-span-3" index={0}>
               <ProjectCard project={lead} wide />
-            </Reveal>
+            </TiltCard>
           )}
           {rest.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.06}>
+            <TiltCard key={p.slug} index={i + 1}>
               <ProjectCard project={p} />
-            </Reveal>
+            </TiltCard>
           ))}
         </div>
 
@@ -96,51 +98,31 @@ export function Protocol() {
           }
           lede="AI that asks first. How I put AI into production without losing control."
         />
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <p className="font-mono text-sm uppercase tracking-[0.1em] text-accent">Circle. Lock on. Approve. Dive. Log.</p>
-              <p className="mt-6 text-lg">
-                Every AI result carries a confidence and risk score. Safe, certain items move quickly. Anything else stops at a
-                person, who can edit, approve or block it, and every state is written to an audit trail.
-              </p>
-              <p className="mt-5 text-muted">
-                I use this pattern in n8n and Microsoft Teams automations, and in Rigsafe, where every write goes through one
-                decision service and unconfirmed data waits for a person.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-1.5">
-                {["Claude", "n8n", "Power Automate", "Microsoft Teams", "Entra ID"].map((s) => (
-                  <Chip key={s}>{s}</Chip>
-                ))}
-              </div>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <p className="font-mono text-sm uppercase tracking-[0.1em] text-accent lg:col-span-4">Circle. Lock on. Approve. Dive. Log.</p>
+          <div className="lg:col-span-8">
+            <p className="text-lg">
+              Every AI result carries a confidence and risk score. Safe, certain items move quickly. Anything else stops at a
+              person, who can edit, approve or block it, and every state is written to an audit trail.
+            </p>
+            <p className="mt-5 text-muted">
+              I use this pattern in n8n and Microsoft Teams automations, and in Rigsafe, where every write goes through one
+              decision service and unconfirmed data waits for a person.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-1.5">
+              {["Claude", "n8n", "Power Automate", "Microsoft Teams", "Entra ID"].map((s) => (
+                <Chip key={s}>{s}</Chip>
+              ))}
             </div>
           </div>
-
-          <ol className="relative lg:col-span-7" aria-label="The Peregrine Protocol, five stages">
-            <span className="trace-y absolute bottom-6 left-[11px] top-3 w-px" aria-hidden />
-            {protocol.map((st, i) => {
-              const last = i === protocol.length - 1;
-              return (
-                <li key={st.id} className="relative pb-8 pl-12 last:pb-0">
-                  <span
-                    className={`absolute left-[5px] top-2 size-[13px] rounded-full border-2 bg-bg ${
-                      last ? "border-strike shadow-[0_0_14px_var(--strike)]" : "border-accent"
-                    }`}
-                    aria-hidden
-                  />
-                  <div className="rounded-[14px] border border-border bg-bg p-5 sm:p-6">
-                    <p className={`font-mono text-xs uppercase tracking-[0.1em] ${last ? "text-strike" : "text-accent"}`}>
-                      {st.label} / {st.name}
-                    </p>
-                    <p className="mt-2 text-sm text-muted">{st.falcon}</p>
-                    <p className="mt-2 font-medium">{st.engineering}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
         </div>
+      </Container>
 
+      <div className="mt-12">
+        <ProtocolFlight />
+      </div>
+
+      <Container>
         <div className="mt-16 grid gap-px overflow-hidden rounded-[14px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
           {capabilities.map((c, i) => (
             <Reveal key={c.area} delay={i * 0.04} className="bg-surface p-6">
@@ -293,11 +275,15 @@ export function About() {
         </div>
         <div className="space-y-10 lg:col-span-7">
           <Reveal className="space-y-5 text-lg">
-            {about.map((p, i) => (
-              <p key={i} className={i === 0 ? "" : "text-muted"}>
-                {p}
-              </p>
-            ))}
+            {about.map((p, i) =>
+              i === 0 ? (
+                <ScrubText key={i} text={p} className="text-[clamp(1.25rem,2vw,1.6rem)] leading-snug" />
+              ) : (
+                <p key={i} className="text-muted">
+                  {p}
+                </p>
+              ),
+            )}
           </Reveal>
 
           <Reveal className="rounded-[14px] border border-border bg-surface p-6 sm:p-8">
@@ -324,7 +310,7 @@ export function Contact() {
             <span className="text-accent">06</span> / Contact
           </p>
           <h2 className="max-w-[16ch] font-serif text-[clamp(2.5rem,6.4vw,5rem)] leading-[1.02]">
-            Ready when you are. Let&apos;s put AI to work, <em className="text-accent">safely.</em>
+            <WordsRise text="Ready when you are. Let's put AI to work," accent="safely." />
           </h2>
           <div className="mt-12 grid gap-8 border-t border-border pt-10 md:grid-cols-3">
             <div>
@@ -345,9 +331,11 @@ export function Contact() {
                 <FileText size={14} strokeWidth={1.5} aria-hidden /> Résumé
               </p>
               <div className="flex flex-wrap gap-3">
-                <ButtonLink href={site.cv} download>
-                  Download CV
-                </ButtonLink>
+                <Magnetic>
+                  <ButtonLink href={site.cv} download>
+                    Download CV
+                  </ButtonLink>
+                </Magnetic>
                 <Link href="/resume" className="inline-flex min-h-11 items-center text-muted underline-offset-4 hover:text-fg hover:underline">
                   Read online
                 </Link>

@@ -496,3 +496,15 @@ body {
 @keyframes marquee-x {
   to { transform: translateX(-50%); }
 }
+
+/* Velocity name band */
+.band-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--text) 55%, transparent);
+}
+.band-solid {
+  color: var(--text);
+}
+.dark .band-solid {
+  text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 35%, transparent);
+}

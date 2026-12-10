@@ -1,4 +1,5 @@
 import { CommandDeck } from "@/components/jarvis/command-deck";
+import { VelocityBand } from "@/components/fx/motion-fx";
 import { About, Contact, Experience, Protocol, Stack, Work } from "@/components/sections";
 import { site, skills } from "@/lib/content";
 
@@ -18,6 +19,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       <CommandDeck />
+      <VelocityBand items={["Rival Peregrine", "AI that asks first", "Ross Bendillo", "Human on the trigger"]} />
       <Work />
       <Protocol />
       <Experience />
