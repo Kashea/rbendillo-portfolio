@@ -400,7 +400,7 @@ export const experience: Role[] = [
   {
     role: "Full-Stack Developer",
     org: "Noonan Real Estate",
-    dates: "2025 — Present",
+    dates: "2025 — Aug 2026",
     bullets: [
       "Designed AI reasoning workflows with confidence and risk gates, edit-before-send, approve or block, and audit states.",
       "Built n8n pipelines with AI tooling and human approval steps, including Teams-based chat intelligence.",
