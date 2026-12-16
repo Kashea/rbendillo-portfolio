@@ -63,9 +63,9 @@ export function JobFitAnalyzer() {
     setStatus(null);
   }
 
-  async function runClaude() {
+  async function runAi() {
     setBusy(true);
-    setStatus("Asking Claude...");
+    setStatus("Asking the AI...");
     try {
       const res = await fetch("/api/job-fit", {
         method: "POST",
@@ -75,7 +75,7 @@ export function JobFitAnalyzer() {
       const data = await res.json();
       if (!res.ok) {
         setReport(analyzeFit(cv, ad));
-        setStatus(`${data.error ?? "Claude mode failed."} Showing the rule-based result instead.`);
+        setStatus(`${data.error ?? "AI mode failed."} Showing the rule-based result instead.`);
       } else {
         setReport(data as FitReport);
         setStatus(null);
@@ -115,11 +115,11 @@ export function JobFitAnalyzer() {
         </button>
         <button
           type="button"
-          onClick={runClaude}
+          onClick={runAi}
           disabled={!ready || busy}
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-5 text-[0.95rem] text-fg transition-colors hover:border-fg/40 hover:bg-surface disabled:opacity-40"
         >
-          <Sparkles size={16} strokeWidth={1.75} aria-hidden /> {busy ? "Asking Claude..." : "Ask Claude"}
+          <Sparkles size={16} strokeWidth={1.75} aria-hidden /> {busy ? "Asking the AI..." : "Ask AI (free tier)"}
         </button>
         <button
           type="button"
@@ -147,7 +147,7 @@ export function JobFitAnalyzer() {
               </p>
             </div>
             <p className="font-mono text-[0.75rem] text-muted">
-              {report.mode === "claude" ? "Analysed by Claude Opus 5.5" : "Rule-based engine, ran in your browser"}
+              {report.mode === "llm" ? `Analysed by ${report.engine}` : "Rule-based engine, ran in your browser"}
             </p>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-surface">

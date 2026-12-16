@@ -1,10 +1,9 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import { askJson } from "@/lib/llm";
 import type { FitReport } from "@/lib/job-fit";
 
-// Claude mode for the Job Fit Analyzer. It is off unless ANTHROPIC_API_KEY is set on the deployment,
-// so a public visitor can never spend money by accident. The page falls back to the rule-based engine.
+// AI mode for the Job Fit Analyzer, on free tiers: Groq first, then Gemini.
+// Off unless GROQ_API_KEY or GEMINI_API_KEY is set; the page then uses the rule-based engine.
 
 const MAX_CHARS = 12_000;
 
@@ -15,11 +14,11 @@ const Hit = z.object({
 });
 
 const Report = z.object({
-  score: z.number().int().min(0).max(100),
+  score: z.number().min(0).max(100),
   matched: z.array(Hit),
   missing: z.array(Hit),
   extra: z.array(z.string()),
-  yearsAsks: z.array(z.object({ years: z.number().int(), context: z.string() })),
+  yearsAsks: z.array(z.object({ years: z.number(), context: z.string() })),
   notes: z.array(z.string()),
 });
 
@@ -31,13 +30,11 @@ Rules:
 - extra lists relevant CV skills the ad did not ask for (at most 8).
 - yearsAsks quotes each years-of-experience demand from the ad.
 - notes: 2 to 4 short, honest, practical sentences for the candidate. Never advise claiming a skill they lack.
-- score is 0-100: the share of the ad's requirements the CV evidences, with required items counting double.`;
+- score is an integer 0-100: the share of the ad's requirements the CV evidences, with required items counting double.
+Reply with one JSON object only, exactly this shape:
+{"score": number, "matched": [{"skill": string, "group": string, "weight": "required"|"nice"}], "missing": [same shape], "extra": [string], "yearsAsks": [{"years": number, "context": string}], "notes": [string]}`;
 
 export async function POST(request: Request) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return Response.json({ error: "Claude mode is off on this deployment." }, { status: 503 });
-  }
-
   let body: { cv?: unknown; ad?: unknown };
   try {
     body = await request.json();
@@ -51,35 +48,9 @@ export async function POST(request: Request) {
     return Response.json({ error: `Keep each text under ${MAX_CHARS.toLocaleString()} characters.` }, { status: 413 });
   }
 
-  const client = new Anthropic();
-  try {
-    const response = await client.beta.messages.parse({
-      model: "claude-opus-5-5",
-      max_tokens: 4000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: { effort: "low", format: betaZodOutputFormat(Report) },
-      system: SYSTEM,
-      messages: [
-        {
-          role: "user",
-          content: `<cv>\n${cv}\n</cv>\n\n<job_ad>\n${ad}\n</job_ad>`,
-        },
-      ],
-    });
+  const result = await askJson(SYSTEM, `<cv>\n${cv}\n</cv>\n\n<job_ad>\n${ad}\n</job_ad>`, Report);
+  if (!result.ok) return Response.json({ error: result.error }, { status: result.status });
 
-    if (response.stop_reason === "refusal" || !response.parsed_output) {
-      return Response.json({ error: "Claude did not return a report. Showing the rule-based result." }, { status: 502 });
-    }
-    const report: FitReport = { mode: "claude", ...response.parsed_output };
-    return Response.json(report);
-  } catch (error) {
-    if (error instanceof Anthropic.RateLimitError) {
-      return Response.json({ error: "Claude is busy. Try again in a minute." }, { status: 429 });
-    }
-    if (error instanceof Anthropic.APIError) {
-      return Response.json({ error: `Claude request failed (${error.status ?? "network"}).` }, { status: 502 });
-    }
-    throw error;
-  }
+  const report: FitReport = { mode: "llm", engine: result.engine, ...result.data, score: Math.round(result.data.score) };
+  return Response.json(report);
 }

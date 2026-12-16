@@ -5,7 +5,8 @@ export type SkillHit = { skill: string; group: string; weight: "required" | "nic
 export type YearsAsk = { years: number; context: string };
 
 export type FitReport = {
-  mode: "rules" | "claude";
+  mode: "rules" | "llm";
+  engine?: string; // which model answered, for AI mode
   score: number; // 0-100
   matched: SkillHit[];
   missing: SkillHit[];
