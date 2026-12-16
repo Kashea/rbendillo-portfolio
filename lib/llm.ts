@@ -1,12 +1,12 @@
 import type { z } from "zod";
 
-// Free-tier LLM chain for the daily builds: Groq first, Gemini second.
+// Free-tier LLM chain for the daily builds: Groq first (gpt-oss-120b; Llama 3.3 70B left the free plan in Aug 2026), Gemini second.
 // Both keys live only on the server. If neither is set, or both fail, callers fall back
 // to their deterministic in-browser engine and say so on screen.
 
 export type LlmResult<T> = { ok: true; data: T; engine: string } | { ok: false; error: string; status: number };
 
-const GROQ_MODEL = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile";
+const GROQ_MODEL = process.env.GROQ_MODEL ?? "openai/gpt-oss-120b";
 const GEMINI_MODEL = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
 
 async function groq(system: string, user: string): Promise<string> {

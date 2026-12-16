@@ -21,11 +21,11 @@ export const builds: Build[] = [
     date: "2026-12-16",
     summary:
       "Paste a CV and a job ad. It scores the fit, lists matched and missing skills, flags years-of-experience demands, and tells you honestly where the gaps are.",
-    stack: ["Next.js", "TypeScript", "Groq (Llama 3.3 70B)", "Gemini", "Zod"],
+    stack: ["Next.js", "TypeScript", "Groq (gpt-oss-120b)", "Gemini", "Zod"],
     how: [
       "The rule-based engine runs entirely in the browser: 44 skills with aliases, each tagged required or nice-to-have from the sentence it appears in.",
       "Required skills count double in the score, so a missing must-have hurts more than a missing bonus.",
-      "Ask AI sends both texts to a server route on free LLM tiers: Groq (Llama 3.3 70B) first, Google Gemini if Groq fails. Every reply must pass a Zod schema or the next provider is tried.",
+      "Ask AI sends both texts to a server route on free LLM tiers: Groq (gpt-oss-120b) first, Google Gemini if Groq fails. Every reply must pass a Zod schema or the next provider is tried.",
       "If AI mode is off, rate-limited or fails, the page falls back to the rule-based result and names the engine that produced each result.",
     ],
     limits: [
