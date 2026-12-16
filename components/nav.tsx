@@ -14,6 +14,7 @@ const links = [
   { href: "/#experience", label: "Experience" },
   { href: "/#stack", label: "Stack" },
   { href: "/#about", label: "About" },
+  { href: "/builds", label: "Builds" },
   { href: "/resume", label: "Résumé" },
 ];
 
