@@ -487,7 +487,7 @@ export const capabilities: { area: string; proof: string[] }[] = [
   {
     area: "Foundations",
     proof: [
-      "BS Computer Engineering",
+      "BS Computer Engineering (undergraduate, 3rd year level)",
       "15 years of failure-mode thinking in networks and support",
       "Python and ML fundamentals in active development",
     ],
@@ -676,7 +676,7 @@ export const resume = {
 };
 
 export const education = [
-  { title: "BS Computer Engineering", org: "Bulacan State University", dates: "2001 — 2006" },
+  { title: "BS Computer Engineering (undergraduate, 3rd year level)", org: "Bulacan State University", dates: "2001 — 2006" },
   { title: "Full Stack Web Development", org: "KodeGo", dates: "2023" },
 ];
 
