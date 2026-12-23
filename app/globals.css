@@ -81,6 +81,16 @@ body {
 }
 .font-serif em {
   font-style: normal;
+  color: var(--accent);
+}
+
+/* Hairline line figure, drawn in the site's own tokens so it follows Rival Mode. */
+.gate-figure {
+  --hairline-plate: var(--bg);
+  --hairline-hi: var(--accent);
+  --hairline-edge: var(--muted);
+  --hairline-mid: color-mix(in srgb, var(--muted) 55%, var(--bg));
+  --hairline-lo: color-mix(in srgb, var(--muted) 28%, var(--bg));
 }
 
 .label {
@@ -396,43 +406,6 @@ body {
 }
 
 /* ---------- Motion polish (adapted from motionsites.ai patterns) ---------- */
-
-/* Glowing gradient accent words: gradient clipped to the text plus a soft
-   drop-shadow halo; the gradient drifts slowly. Used by .font-serif em and
-   .glow-text (hero accent). */
-:root {
-  --glow-a: #007a8c;
-  --glow-b: #3a8fd6;
-  --glow-c: #a35a00;
-  --glow-halo: rgba(0, 122, 140, 0.18);
-}
-.dark {
-  --glow-a: #00e5ff;
-  --glow-b: #f4fbff;
-  --glow-c: #ffb020;
-  --glow-halo: rgba(0, 229, 255, 0.35);
-}
-.font-serif em,
-.glow-text {
-  background-image: linear-gradient(100deg, var(--glow-a) 0%, var(--glow-b) 45%, var(--glow-c) 75%, var(--glow-a) 100%);
-  background-size: 220% 100%;
-  background-position: 0% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 0 18px var(--glow-halo));
-  padding-right: 0.04em; /* keep italic-free overhang from clipping */
-}
-@media (prefers-reduced-motion: no-preference) {
-  .font-serif em,
-  .glow-text {
-    animation: gradient-shift 8s ease-in-out infinite alternate;
-  }
-}
-@keyframes gradient-shift {
-  to { background-position: 100% 50%; }
-}
 
 /* Shimmer sweep across primary buttons on hover. */
 .btn-shine,

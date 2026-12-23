@@ -6,12 +6,12 @@ import {
   motion,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { ease } from "@/components/motion";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>#*+=";
@@ -69,7 +69,8 @@ export function CountUp({ value, className }: { value: string; className?: strin
   return (
     <span ref={ref} className={className} aria-label={value}>
       <span aria-hidden className="tabular-nums">
-        {n ?? (reduce ? target : 0)}
+        {/* Real value first: right for crawlers, no-JS and reduced motion, and it matches on hydration. */}
+        {n ?? target}
         {m[2]}
       </span>
     </span>
@@ -92,7 +93,7 @@ export function ScrubText({ text, className }: { text: string; className?: strin
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
   const words = text.split(" ");
-  if (reduce) return <p className={className}>{text}</p>;
+  if (reduce) return <p ref={ref} className={className}>{text}</p>;
   return (
     <p ref={ref} className={className}>
       <span className="sr-only">{text}</span>
@@ -127,7 +128,7 @@ export function WordsRise({ text, accent, className }: { text: string; accent?: 
                 className="inline-block"
                 initial={reduce ? false : hidden}
                 animate={reduce || inView ? shown : hidden}
-                transition={{ duration: 0.8, ease, delay: i * 0.06 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.8, ease, delay: i * 0.06 }}
               >
                 {isAccent ? <em>{w}</em> : w}
                 {i < all.length - 1 ? "\u00a0" : ""}

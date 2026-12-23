@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,7 +22,7 @@ export function Reveal({
       initial={{ opacity: 0, y: reduce ? 0 : 16, filter: reduce ? "none" : "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, ease, delay }}
+      transition={reduce ? { duration: 0 } : { duration: 0.45, ease, delay }}
     >
       {children}
     </motion.div>
@@ -39,7 +40,7 @@ export function RiseLines({ lines, accent }: { lines: string[]; accent?: number 
             className={i === accent ? "block text-accent" : "block"}
             initial={{ y: reduce ? 0 : "105%", opacity: reduce ? 0 : 1 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease, delay: 0.1 + i * 0.08 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.8, ease, delay: 0.1 + i * 0.08 }}
           >
             {line}
           </motion.span>

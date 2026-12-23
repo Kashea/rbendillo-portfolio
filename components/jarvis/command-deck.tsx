@@ -5,7 +5,8 @@ import { CountUp } from "@/components/fx/text-fx";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -235,7 +236,7 @@ export function CommandDeck({ initial = null }: { initial?: Open }) {
   return (
     <section id="deck" className="jv-deck relative isolate overflow-hidden pt-16">
       <div className="jv-bg absolute inset-0 -z-10" aria-hidden />
-      <div className="mx-auto grid w-full max-w-[1500px] grid-cols-[minmax(0,1fr)] gap-4 px-[clamp(1rem,2.5vw,2rem)] pb-4 pt-4 lg:h-[calc(100svh-4rem)] lg:min-h-[640px] lg:grid-cols-[340px_1fr] lg:grid-rows-[1fr_auto]">
+      <div className="mx-auto grid w-full max-w-[1500px] grid-cols-[minmax(0,1fr)] gap-4 px-[clamp(1rem,2.5vw,2rem)] pb-4 pt-4 lg:min-h-[max(640px,calc(100svh-4rem))] lg:grid-cols-[340px_1fr] lg:grid-rows-[1fr_auto]">
         {/* ---------------- Identity panel ---------------- */}
         <aside className="jv-panel jv-corners relative flex min-w-0 flex-col overflow-hidden p-6 lg:row-span-1">
           <p className="jv-mono flex items-center gap-2 text-[0.7rem] text-accent">
@@ -247,7 +248,7 @@ export function CommandDeck({ initial = null }: { initial?: Open }) {
           </p>
           <p className="jv-mono mt-5 text-[0.7rem] text-fire">{site.eyebrow}</p>
           <h1 className="mt-2 font-serif text-[clamp(2rem,3.1vw,2.6rem)] leading-[1.02] tracking-[-0.02em]">
-            {site.headline[0]} <span className="glow-text">{site.headline[1]}</span> {site.headline[2]}
+            {site.headline[0]} <span className="text-accent">{site.headline[1]}</span> {site.headline[2]}
           </h1>
           <p className="mt-3 text-sm font-semibold">
             {site.short} <span className="text-muted">· {site.role}</span>

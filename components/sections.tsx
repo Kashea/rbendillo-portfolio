@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Slow } from "@lucasmarkes/hairline/react";
 import { ArrowUpRight, Mail, MapPin, FileText } from "lucide-react";
 import {
   about,
@@ -272,6 +273,10 @@ export function About() {
           <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05]">
             Reliability is <em className="text-accent">the feature</em>
           </h2>
+          <figure className="gate-figure mt-10 max-w-[26rem]">
+            <Slow label="Line drawing of crates riding a conveyor belt through a checking gate" />
+            <figcaption className="mt-4 text-sm text-muted">AI moves the work along. Nothing skips the gate.</figcaption>
+          </figure>
         </div>
         <div className="space-y-10 lg:col-span-7">
           <Reveal className="space-y-5 text-lg">

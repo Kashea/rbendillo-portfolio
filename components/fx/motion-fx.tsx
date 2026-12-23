@@ -7,12 +7,12 @@ import {
   useAnimationFrame,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
 } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 // Smooth, eased wheel scrolling. Native scroll stays the source of truth,
 // so sticky sections, anchors and scroll-linked effects keep working. Off for reduced motion and touch.
@@ -96,7 +96,7 @@ export function TiltCard({ children, index = 0, className }: { children: React.R
   const sy = useTransform(my, (v) => `${v * 100}%`);
   const spot = useMotionTemplate`radial-gradient(420px circle at ${sx} ${sy}, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%)`;
 
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) return <div ref={ref} className={className}>{children}</div>;
 
   return (
     <div ref={ref} className={className} style={{ perspective: 1200 }}>
