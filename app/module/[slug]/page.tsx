@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { modules } from "@/lib/content";
-import { CommandDeck } from "@/components/jarvis/command-deck";
+import { Hero } from "@/components/hero/hero";
 
 const slugs = [...modules.map((m) => m.slug), "protocol"];
 
@@ -32,5 +32,5 @@ export default function ModulePage({ params }: PageProps<"/module/[slug]">) {
 async function ModuleView({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!slugs.includes(slug)) notFound();
-  return <CommandDeck initial={slug} />;
+  return <Hero initial={slug} />;
 }

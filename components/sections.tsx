@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Slow } from "@lucasmarkes/hairline/react";
+import { Cabinet, Dish, Keyboard, Slow } from "@lucasmarkes/hairline/react";
 import { ArrowUpRight, Mail, MapPin, FileText } from "lucide-react";
 import {
   about,
@@ -16,9 +16,7 @@ import {
 } from "@/lib/content";
 import { ButtonLink, Chip, Container, SectionHeader } from "@/components/ui";
 import { Reveal } from "@/components/motion";
-import { ProtocolFlight } from "@/components/fx/protocol-flight";
-import { Magnetic, ScrubText, WordsRise } from "@/components/fx/text-fx";
-import { TiltCard } from "@/components/fx/motion-fx";
+import { ProtocolStages } from "@/components/protocol-stages";
 import { ProjectCard } from "@/components/project-card";
 import { CopyEmail } from "@/components/copy-email";
 import { PeregrineMark } from "@/components/peregrine-mark";
@@ -42,14 +40,14 @@ export function Work() {
         />
         <div className="grid gap-5 lg:grid-cols-3">
           {lead && (
-            <TiltCard className="lg:col-span-3" index={0}>
+            <Reveal className="lg:col-span-3">
               <ProjectCard project={lead} wide />
-            </TiltCard>
+            </Reveal>
           )}
           {rest.map((p, i) => (
-            <TiltCard key={p.slug} index={i + 1}>
+            <Reveal key={p.slug} delay={i * 0.06}>
               <ProjectCard project={p} />
-            </TiltCard>
+            </Reveal>
           ))}
         </div>
 
@@ -100,7 +98,7 @@ export function Protocol() {
           lede="AI that asks first. How I put AI into production without losing control."
         />
         <div className="grid gap-8 lg:grid-cols-12">
-          <p className="font-mono text-sm uppercase tracking-[0.1em] text-accent lg:col-span-4">Circle. Lock on. Approve. Dive. Log.</p>
+          <p className="font-serif text-2xl leading-tight lg:col-span-4">Circle. Lock on. Approve. Dive. Log.</p>
           <div className="lg:col-span-8">
             <p className="text-lg">
               Every AI result carries a confidence and risk score. Safe, certain items move quickly. Anything else stops at a
@@ -119,11 +117,8 @@ export function Protocol() {
         </div>
       </Container>
 
-      <div className="mt-12">
-        <ProtocolFlight />
-      </div>
-
       <Container>
+        <ProtocolStages />
         <div className="mt-16 grid gap-px overflow-hidden rounded-[14px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
           {capabilities.map((c, i) => (
             <Reveal key={c.area} delay={i * 0.04} className="bg-surface p-6">
@@ -174,6 +169,7 @@ export function Experience() {
             </>
           }
           lede="Fifteen years across enterprise support, networks and cloud, then full-stack delivery, and now production AI."
+          figure={<Cabinet play label="Line drawing of a server rack whose blades slide out as the pointer passes" />}
         />
         <Reveal>
           <ol className="relative before:absolute before:bottom-12 before:left-0 before:top-3 before:w-px before:bg-border md:before:left-1/4">
@@ -218,20 +214,8 @@ export function Stack() {
             </>
           }
           lede="Consolidated from shipped work, with growing areas marked as growing."
+          figure={<Keyboard play label="Line drawing of a keyboard whose keys sink under the pointer" />}
         />
-        <div className="marquee mb-10 overflow-hidden py-1" aria-label="Toolkit at a glance">
-          <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <ul key={copy} className="flex shrink-0 gap-2" aria-hidden={copy === 1 ? "true" : undefined}>
-                {skills.flatMap((g) => g.items).map((s, k) => (
-                  <li key={`${s}-${k}`}>
-                    <Chip className="whitespace-nowrap bg-surface text-fg/85">{s}</Chip>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
         <div className="grid border-t border-border">
           {skills.map((g, i) => (
             <Reveal key={g.group} delay={i * 0.03}>
@@ -273,7 +257,7 @@ export function About() {
           <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05]">
             Reliability is <em className="text-accent">the feature</em>
           </h2>
-          <figure className="gate-figure mt-10 max-w-[26rem]">
+          <figure className="line-figure mt-10 max-w-[26rem]">
             <Slow label="Line drawing of crates riding a conveyor belt through a checking gate" />
             <figcaption className="mt-4 text-sm text-muted">AI moves the work along. Nothing skips the gate.</figcaption>
           </figure>
@@ -282,7 +266,9 @@ export function About() {
           <Reveal className="space-y-5 text-lg">
             {about.map((p, i) =>
               i === 0 ? (
-                <ScrubText key={i} text={p} className="text-[clamp(1.25rem,2vw,1.6rem)] leading-snug" />
+                <p key={i} className="text-[clamp(1.25rem,2vw,1.6rem)] leading-snug">
+                  {p}
+                </p>
               ) : (
                 <p key={i} className="text-muted">
                   {p}
@@ -314,9 +300,14 @@ export function Contact() {
           <p className="label mb-6">
             <span className="text-accent">06</span> / Contact
           </p>
-          <h2 className="max-w-[16ch] font-serif text-[clamp(2.5rem,6.4vw,5rem)] leading-[1.02]">
-            <WordsRise text="Ready when you are. Let's put AI to work," accent="safely." />
-          </h2>
+          <div className="grid items-center gap-8 md:grid-cols-12">
+            <h2 className="max-w-[16ch] font-serif text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.02] md:col-span-8">
+              Ready when you are. Let&apos;s put AI to work, <em>safely.</em>
+            </h2>
+            <div className="line-figure mx-auto w-full max-w-[20rem] md:col-span-4">
+              <Dish play label="Line drawing of a dish that turns to face the pointer" />
+            </div>
+          </div>
           <div className="mt-12 grid gap-8 border-t border-border pt-10 md:grid-cols-3">
             <div>
               <p className="label mb-3 flex items-center gap-2">
@@ -336,11 +327,9 @@ export function Contact() {
                 <FileText size={14} strokeWidth={1.5} aria-hidden /> Résumé
               </p>
               <div className="flex flex-wrap gap-3">
-                <Magnetic>
-                  <ButtonLink href={site.cv} download>
-                    Download CV
-                  </ButtonLink>
-                </Magnetic>
+                <ButtonLink href={site.cv} download>
+                  Download CV
+                </ButtonLink>
                 <Link href="/resume" className="inline-flex min-h-11 items-center text-muted underline-offset-4 hover:text-fg hover:underline">
                   Read online
                 </Link>
