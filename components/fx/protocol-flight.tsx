@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { protocol } from "@/lib/content";
 import { Scramble } from "@/components/fx/text-fx";
 
@@ -128,7 +129,12 @@ export function ProtocolFlight() {
     return () => io.disconnect();
   }, []);
 
-  if (reduce) return <StaticStages />;
+  if (reduce)
+    return (
+      <div ref={ref}>
+        <StaticStages />
+      </div>
+    );
 
   return (
     <div ref={ref} className="relative h-[460vh] md:h-[520vh]">
