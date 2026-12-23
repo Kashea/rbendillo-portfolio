@@ -84,13 +84,55 @@ body {
   color: var(--accent);
 }
 
-/* Hairline line figure, drawn in the site's own tokens so it follows Rival Mode. */
-.gate-figure {
+/* Line figures, drawn in the site's own tokens so they follow Rival Mode. */
+.line-figure,
+.module-hub {
   --hairline-plate: var(--bg);
   --hairline-hi: var(--accent);
   --hairline-edge: var(--muted);
   --hairline-mid: color-mix(in srgb, var(--muted) 55%, var(--bg));
   --hairline-lo: color-mix(in srgb, var(--muted) 28%, var(--bg));
+}
+.on-surface {
+  --hairline-plate: var(--surface);
+}
+
+/* The hero hub. Tiles rise on a soft spring; the link behind them turns solid. */
+.module-hub path,
+.module-hub polygon {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.module-hub .mh-plate { fill: var(--hairline-plate); stroke: var(--hairline-edge); transition: stroke 0.25s; }
+.mh-edge { stroke: var(--hairline-mid); }
+.mh-glyph { stroke: var(--hairline-edge); transition: stroke 0.25s; }
+.mh-slot { stroke: var(--hairline-lo); }
+.mh-link { stroke: var(--hairline-mid); stroke-dasharray: 4 5; }
+.mh-wire { stroke: var(--accent); stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.45s var(--ease-out-expo), opacity 0.2s; }
+.mh-wire.is-on { stroke-dashoffset: 0; opacity: 1; }
+.mh-falcon { stroke: var(--accent); }
+.mh-label { font-size: 15px; font-weight: 500; fill: var(--muted); stroke: var(--bg); stroke-width: 8px; stroke-linejoin: round; paint-order: stroke; transition: fill 0.25s; }
+.mh-item { outline: none; cursor: pointer; }
+.mh-tile { transition: transform 0.55s cubic-bezier(0.34, 1.5, 0.64, 1); }
+.mh-item.is-on .mh-tile { transform: translateY(-24px); }
+.mh-item.is-on .mh-plate,
+.mh-item.is-on .mh-glyph,
+.mh-core:is(:hover, :focus-visible) .mh-plate { stroke: var(--accent); }
+.mh-item.is-on .mh-label,
+.mh-core:is(:hover, :focus-visible) .mh-label { fill: var(--text); }
+.mh-item:focus-visible .mh-label { text-decoration: underline; }
+@media (max-width: 640px) {
+  .module-hub { margin-inline: -1.1rem; }
+  .mh-label { font-size: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mh-drop { animation: mh-drop 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
+}
+@keyframes mh-drop {
+  from { opacity: 0; transform: translateY(-34px); }
 }
 
 .label {
@@ -107,16 +149,6 @@ body {
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
-}
-
-/* Rival Mode scanlines: subtle, fixed, never above 6% opacity. */
-.dark body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  background: repeating-linear-gradient(180deg, rgba(0, 229, 255, 0.045) 0 1px, transparent 1px 4px);
 }
 
 /* Hero entrance in pure CSS, so it plays from the first paint. */
@@ -205,8 +237,7 @@ body {
   body {
     background: #fff;
   }
-  .progress,
-  .dark body::after {
+  .progress {
     display: none !important;
   }
 }
@@ -413,8 +444,6 @@ body {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background-image: linear-gradient(to top, color-mix(in srgb, var(--accent) 82%, #000) 0%, var(--accent) 70%);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 8px 24px -10px var(--accent);
 }
 .btn-shine::after,
 .jv-btn-primary::after {

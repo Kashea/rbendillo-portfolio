@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { Scramble } from "@/components/fx/text-fx";
 
 export const cn = (...i: ClassValue[]) => twMerge(clsx(i));
 
@@ -10,12 +9,35 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cn("mx-auto w-full max-w-[1200px] px-[clamp(1.25rem,4vw,3rem)]", className)}>{children}</div>;
 }
 
-export function SectionHeader({ index, title, lede }: { index: string; title: React.ReactNode; lede?: string }) {
+export function SectionHeader({
+  index,
+  title,
+  lede,
+  figure,
+}: {
+  index: string;
+  title: React.ReactNode;
+  lede?: string;
+  figure?: React.ReactNode; // a line figure that shows what the section is about
+}) {
+  if (figure)
+    return (
+      <div className="mb-12 grid items-center gap-8 md:mb-16 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <p className="label mb-4">
+            <span className="text-accent">{index}</span> <span aria-hidden>/</span>
+          </p>
+          <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">{title}</h2>
+          {lede && <p className="mt-6 max-w-[52ch] text-muted">{lede}</p>}
+        </div>
+        <div className="line-figure mx-auto w-full max-w-[24rem] md:col-span-5">{figure}</div>
+      </div>
+    );
   return (
     <div className="mb-12 grid gap-4 md:mb-16 md:grid-cols-12 md:items-end">
       <div className="md:col-span-7">
         <p className="label mb-4">
-          <Scramble className="text-accent" text={index} /> <span aria-hidden>/</span>
+          <span className="text-accent">{index}</span> <span aria-hidden>/</span>
         </p>
         <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">{title}</h2>
       </div>

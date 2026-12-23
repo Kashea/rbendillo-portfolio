@@ -1,10 +1,12 @@
 import { ButtonLink, Container } from "@/components/ui";
-import { PeregrineMark } from "@/components/peregrine-mark";
+import { Plug } from "@lucasmarkes/hairline/react";
 
 export default function NotFound() {
   return (
     <Container className="flex min-h-[80svh] flex-col justify-center pt-24">
-      <PeregrineMark size={72} id="notfound" glow />
+      <div className="line-figure w-full max-w-[20rem]">
+        <Plug play label="Line drawing of a plug that stops short of its socket" />
+      </div>
       <p className="label mt-8">404 // 0xRIVAL</p>
       <h1 className="mt-4 font-serif text-[clamp(2.5rem,6.4vw,5rem)] leading-none">
         Target not <em className="text-accent">acquired.</em>

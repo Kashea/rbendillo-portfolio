@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { stageName, type Project } from "@/lib/content";
 import { Chip, cn } from "@/components/ui";
 import { ProjectVisual } from "@/components/covers";
-import { CountUp } from "@/components/fx/text-fx";
 
 // Pattern 3: hover lift, cover slow zoom, arrow nudge. Whole card is one link.
 export function ProjectCard({ project, wide }: { project: Project; wide?: boolean }) {
@@ -62,7 +61,7 @@ export function ProjectCard({ project, wide }: { project: Project; wide?: boolea
               <div key={m.label} className="flex flex-col-reverse">
                 <dt className="mt-1.5 text-xs leading-snug text-muted">{m.label}</dt>
                 <dd className="font-serif text-3xl leading-none">
-                  <CountUp value={m.value} />
+                  {m.value}
                 </dd>
               </div>
             ))}
