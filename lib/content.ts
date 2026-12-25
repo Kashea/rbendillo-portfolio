@@ -90,7 +90,7 @@ export type Section = { heading: string; body?: string; bullets?: string[]; diag
 
 export type Metric = { value: string; label: string };
 
-export type Shot = { src: string; alt: string; label: string };
+export type Shot = { src: string; alt: string; label: string; width: number; height: number };
 
 export type Project = {
   slug: string;
@@ -276,6 +276,8 @@ export const projects: Project[] = [
       src: "/images/work/karate-institute.webp",
       alt: "The Karate Institute home page with hero image and free-trial booking form",
       label: "karateinstitute.au",
+      width: 1600,
+      height: 866,
     },
     imageNote: "Live site, captured October 2026.",
     highlights: ["Sanity content model", "Free-trial booking", "Local SEO", "Optimised images"],
@@ -316,6 +318,8 @@ export const projects: Project[] = [
       src: "/images/work/chito-ryu-international.webp",
       alt: "International Chito-Ryu Karate-Do Federation home page in English",
       label: "chitoryukaratedo / en",
+      width: 1600,
+      height: 907,
     },
     imageNote: "Live site, captured October 2026.",
     highlights: ["English & Japanese routes", "Dojo directory", "Role-based admin", "Resources & exams"],

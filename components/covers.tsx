@@ -141,7 +141,15 @@ function Chito() {
 export function Screenshot({ shot, priority, sizes }: { shot: Shot; priority?: boolean; sizes: string }) {
   return (
     <Frame label={shot.label}>
-      <Image src={shot.src} alt={shot.alt} fill sizes={sizes} priority={priority} className="object-cover object-left-top" />
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width}
+        height={shot.height}
+        sizes={sizes}
+        priority={priority}
+        className="absolute inset-0 size-full object-cover object-left-top"
+      />
     </Frame>
   );
 }
