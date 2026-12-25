@@ -5,7 +5,7 @@ import { resumeLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Résumé",
+  title: `Résumé: ${site.role}`,
   description: `${site.name}, ${site.role}. One-page résumé with experience, projects and skills.`,
   alternates: { canonical: "/resume" },
 };

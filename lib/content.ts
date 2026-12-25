@@ -96,6 +96,7 @@ export type Project = {
   slug: string;
   title: string;
   kicker: string;
+  metaTitle?: string; // page title when the project name alone is too short
   url: string | null;
   visibility: "featured" | "listed" | "hidden";
   role: string;
@@ -118,6 +119,7 @@ export const projects: Project[] = [
   {
     slug: "rigsafe-crm",
     title: "Rigsafe CRM",
+    metaTitle: "Rigsafe CRM: AI automation platform",
     kicker: "CRM & AI automation platform · Lifting solutions",
     url: null, // private, sign-in only
     visibility: "featured",
