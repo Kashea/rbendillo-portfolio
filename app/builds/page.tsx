@@ -3,16 +3,21 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { builds } from "@/lib/builds";
 import { Chip, Container, SectionHeader } from "@/components/ui";
+import { JsonLd } from "@/components/json-ld";
+import { buildsLd } from "@/lib/structured-data";
+
+const description = "One small, working AI project at a time: tools, then pipelines, then agents. Each one runs on this site.";
 
 export const metadata: Metadata = {
   title: "Daily AI builds",
-  description: "One small, working AI project at a time: tools, then pipelines, then agents. Each one runs on this site.",
+  description,
   alternates: { canonical: "/builds" },
 };
 
 export default function BuildsPage() {
   return (
     <Container className="pb-24 pt-32">
+      <JsonLd data={buildsLd(description, builds)} />
       <SectionHeader
         as="h1"
         index="BUILDS"

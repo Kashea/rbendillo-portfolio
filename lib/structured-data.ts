@@ -1,4 +1,5 @@
 import { site, skills, type Project } from "@/lib/content";
+import type { Build } from "@/lib/builds";
 
 // One person, described once. Other pages point to it by @id.
 const personId = `${site.url}/#person`;
@@ -31,4 +32,36 @@ export const caseStudyLd = (p: Project) => ({
   url: `${site.url}/work/${p.slug}`,
   keywords: p.stack.join(", "),
   creator: { "@type": "Person", "@id": personId, name: site.name, url: site.url },
+});
+
+const author = { "@type": "Person", "@id": personId, name: site.name, url: site.url };
+
+export const buildsLd = (description: string, list: Build[]) => ({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Daily AI builds",
+  description,
+  url: `${site.url}/builds`,
+  author,
+  hasPart: list.map((b) => ({ "@type": "CreativeWork", name: b.title, url: `${site.url}/builds/${b.slug}` })),
+});
+
+export const buildLd = (b: Build) => ({
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: b.title,
+  description: b.summary,
+  url: `${site.url}/builds/${b.slug}`,
+  dateCreated: b.date,
+  keywords: b.stack.join(", "),
+  creator: author,
+});
+
+export const webPageLd = (path: string, name: string, description: string) => ({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name,
+  description,
+  url: `${site.url}${path}`,
+  author,
 });

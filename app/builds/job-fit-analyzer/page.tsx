@@ -4,6 +4,8 @@ import { ArrowLeft } from "lucide-react";
 import { builds } from "@/lib/builds";
 import { Chip, Container } from "@/components/ui";
 import { JobFitAnalyzer } from "@/components/builds/job-fit-analyzer";
+import { JsonLd } from "@/components/json-ld";
+import { buildLd } from "@/lib/structured-data";
 
 const build = builds.find((b) => b.slug === "job-fit-analyzer")!;
 
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 export default function JobFitPage() {
   return (
     <Container className="pb-24 pt-32">
+      <JsonLd data={buildLd(build)} />
       <Link href="/builds" className="mb-8 inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
         <ArrowLeft size={15} strokeWidth={1.75} aria-hidden /> All builds
       </Link>
