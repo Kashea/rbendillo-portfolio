@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.short}`,
   },
   description:
-    "AI engineer and full-stack developer shipping tested, auditable AI automation and Next.js products, with people in control of every decision. Human-in-the-loop AI, built to ship safely.",
+    "AI engineer and full-stack developer shipping tested, auditable AI automation and Next.js products, with people in control of every decision.",
   applicationName: "Ross Bendillo · Rival Peregrine",
   openGraph: { type: "website", siteName: "Ross Bendillo · Rival Peregrine" },
   twitter: { card: "summary_large_image" },

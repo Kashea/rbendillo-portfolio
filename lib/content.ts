@@ -103,6 +103,7 @@ export type Project = {
   year: string;
   status?: string;
   summary: string;
+  metaDescription?: string; // search snippet when the summary runs over 160 characters
   stack: string[];
   cover?: CoverKind;
   image?: Shot; // real screenshot; replaces the illustrative cover
@@ -128,6 +129,8 @@ export const projects: Project[] = [
     status: "Live with client",
     summary:
       "A live CRM and automation platform for a cranes, transport and projects business. Every change goes through one decision service, 27 workflows move the data, and tests gate every deploy.",
+    metaDescription:
+      "A live CRM and automation platform for a cranes, transport and projects business. Every change goes through one decision service, and tests gate every deploy.",
     stack: ["Next.js", "TypeScript", "n8n", "Postgres", "Caddy", "PWA"],
     cover: "rigsafe",
     highlights: [

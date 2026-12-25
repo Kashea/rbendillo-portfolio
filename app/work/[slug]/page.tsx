@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = caseStudies.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.metaTitle ?? p.title, description: p.summary, alternates: { canonical: `/work/${p.slug}` } };
+  return { title: p.metaTitle ?? p.title, description: p.metaDescription ?? p.summary, alternates: { canonical: `/work/${p.slug}` } };
 }
 
 // params is URL data: read it inside Suspense so the shell stays instant.
