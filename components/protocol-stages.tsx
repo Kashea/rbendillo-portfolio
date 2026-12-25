@@ -1,6 +1,7 @@
 import { Branches, Riffle, Terminal, Terrain, Vault } from "@lucasmarkes/hairline/react";
 import { protocol, type StageId } from "@/lib/content";
 import { Reveal } from "@/components/motion";
+import { WhenNear } from "@/components/when-near";
 import { cn } from "@/components/ui";
 
 // Each stage gets the figure that does what the stage does.
@@ -18,7 +19,9 @@ export function ProtocolStages() {
       {protocol.map((st, i) => (
         <li key={st.id} className={cn("bg-surface p-6 sm:p-8", i < 2 ? "md:col-span-3" : "md:col-span-2")}>
           <Reveal>
-            <div className={cn("line-figure on-surface mx-auto w-full", i < 2 ? "max-w-[24rem]" : "max-w-[18rem]")}>{figures[st.id]}</div>
+            <div className={cn("line-figure on-surface mx-auto w-full", i < 2 ? "max-w-[24rem]" : "max-w-[18rem]")}>
+              <WhenNear>{figures[st.id]}</WhenNear>
+            </div>
             <p className="label mt-6">
               <span className="text-accent">{st.label}</span> {st.name}
             </p>

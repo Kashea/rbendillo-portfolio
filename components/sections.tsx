@@ -16,6 +16,7 @@ import {
 } from "@/lib/content";
 import { ButtonLink, Chip, Container, SectionHeader } from "@/components/ui";
 import { Reveal } from "@/components/motion";
+import { WhenNear } from "@/components/when-near";
 import { ProtocolStages } from "@/components/protocol-stages";
 import { ProjectCard } from "@/components/project-card";
 import { CopyEmail } from "@/components/copy-email";
@@ -258,7 +259,9 @@ export function About() {
             Reliability is <em className="text-accent">the feature</em>
           </h2>
           <figure className="line-figure mt-10 max-w-[26rem]">
-            <Slow label="Line drawing of crates riding a conveyor belt through a checking gate" />
+            <WhenNear>
+              <Slow label="Line drawing of crates riding a conveyor belt through a checking gate" />
+            </WhenNear>
             <figcaption className="mt-4 text-sm text-muted">AI moves the work along. Nothing skips the gate.</figcaption>
           </figure>
         </div>
@@ -305,7 +308,9 @@ export function Contact() {
               Ready when you are. Let&apos;s put AI to work, <em>safely.</em>
             </h2>
             <div className="line-figure mx-auto w-full max-w-[20rem] md:col-span-4">
-              <Dish play label="Line drawing of a dish that turns to face the pointer" />
+              <WhenNear>
+                <Dish play label="Line drawing of a dish that turns to face the pointer" />
+              </WhenNear>
             </div>
           </div>
           <div className="mt-12 grid gap-8 border-t border-border pt-10 md:grid-cols-3">

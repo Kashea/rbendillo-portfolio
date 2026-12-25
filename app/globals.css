@@ -510,3 +510,28 @@ body {
 .dark .band-solid {
   text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 35%, transparent);
 }
+
+/* ---------- Reveal and FadeIn (components/motion.tsx) ---------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-in]) {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  [data-reveal] {
+    transition-property: opacity, transform, filter;
+    transition-duration: 0.45s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade-once {
+    animation: fade-once 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+@keyframes fade-once {
+  from {
+    opacity: 0;
+  }
+}

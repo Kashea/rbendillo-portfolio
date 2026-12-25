@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { WhenNear } from "@/components/when-near";
 
 export const cn = (...i: ClassValue[]) => twMerge(clsx(i));
 
@@ -32,7 +33,9 @@ export function SectionHeader({
           <Heading className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">{title}</Heading>
           {lede && <p className="mt-6 max-w-[52ch] text-muted">{lede}</p>}
         </div>
-        <div className="line-figure mx-auto w-full max-w-[24rem] md:col-span-5">{figure}</div>
+        <div className="line-figure mx-auto w-full max-w-[24rem] md:col-span-5">
+          <WhenNear>{figure}</WhenNear>
+        </div>
       </div>
     );
   return (

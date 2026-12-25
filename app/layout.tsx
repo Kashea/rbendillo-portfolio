@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { ConsoleSignature } from "@/components/console-signature";
+import { RevealWatcher } from "@/components/reveal-watcher";
 import { SmoothScroll } from "@/components/fx/motion-fx";
 import { site } from "@/lib/content";
 import "./globals.css";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <ConsoleSignature />
         <SmoothScroll />
+        <RevealWatcher />
       </body>
     </html>
   );
