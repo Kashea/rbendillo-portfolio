@@ -33,6 +33,8 @@ export function Hero({ initial = null }: { initial?: Open }) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState<Open>(initial);
   const standalone = initial !== null;
+  // On a module's own page the module title is the main heading, so the site headline steps down.
+  const Headline = standalone ? "p" : "h1";
 
   useEffect(() => {
     const onPop = () => setOpen(window.location.pathname.match(/^\/module\/([^/]+)/)?.[1] ?? null);
@@ -69,9 +71,9 @@ export function Hero({ initial = null }: { initial?: Open }) {
             <p className="text-sm text-muted">
               <span className="font-medium text-fg">{site.short}</span>, {site.role}
             </p>
-            <h1 className="mt-5 font-serif text-[clamp(2.5rem,4.7vw,4.1rem)] leading-[1.02]">
+            <Headline className="mt-5 font-serif text-[clamp(2.5rem,4.7vw,4.1rem)] leading-[1.02]">
               {site.headline[0]} <span className="text-accent">{site.headline[1]}</span> {site.headline[2]}
-            </h1>
+            </Headline>
             <p className="mt-6 max-w-[52ch] text-muted">{site.lede}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.cv} download className={`${btn} bg-accent text-accent-ink hover:brightness-110`}>
@@ -92,7 +94,7 @@ export function Hero({ initial = null }: { initial?: Open }) {
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduce ? 0 : 0.22, ease: "easeOut" }}
               >
-                {open ? <ModulePanel open={open} select={select} /> : <ModuleHub onOpen={select} />}
+                {open ? <ModulePanel open={open} select={select} heading={standalone ? "h1" : "h2"} /> : <ModuleHub onOpen={select} />}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -111,7 +113,7 @@ export function Hero({ initial = null }: { initial?: Open }) {
   );
 }
 
-function ModulePanel({ open, select }: { open: string; select: (o: Open) => void }) {
+function ModulePanel({ open, select, heading: Heading }: { open: string; select: (o: Open) => void; heading: "h1" | "h2" }) {
   const head = useRef<HTMLHeadingElement>(null);
   const i = modules.findIndex((m) => m.slug === open);
   const m = modules[i];
@@ -144,9 +146,9 @@ function ModulePanel({ open, select }: { open: string; select: (o: Open) => void
 
       <div className="mt-4 grid items-center gap-6 sm:grid-cols-[1fr_13rem]">
         <div>
-          <h2 ref={head} tabIndex={-1} className="font-serif text-[clamp(1.7rem,2.6vw,2.4rem)] leading-[1.06] outline-none">
+          <Heading ref={head} tabIndex={-1} className="font-serif text-[clamp(1.7rem,2.6vw,2.4rem)] leading-[1.06] outline-none">
             {m ? m.title : "The Peregrine Protocol"}
-          </h2>
+          </Heading>
           <p className="mt-4 text-muted">{m ? m.summary : "Five stages every build goes through, from first map to the audit trail."}</p>
         </div>
         <div className="line-figure on-surface mx-auto w-full max-w-[15rem]">

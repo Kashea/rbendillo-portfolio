@@ -1,22 +1,15 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/hero/hero";
 import { About, Contact, Experience, Protocol, Stack, Work } from "@/components/sections";
-import { site, skills } from "@/lib/content";
+import { JsonLd } from "@/components/json-ld";
+import { personLd } from "@/lib/structured-data";
 
-const personLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  url: site.url,
-  email: `mailto:${site.email}`,
-  address: { "@type": "PostalAddress", addressRegion: "Bataan", addressCountry: "PH" },
-  knowsAbout: skills.flatMap((g) => g.items).slice(0, 20),
-};
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
+      <JsonLd data={personLd} />
       <Hero />
       <Work />
       <Protocol />

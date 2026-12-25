@@ -7,12 +7,14 @@ import { Chip, Container, SectionHeader } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Daily AI builds",
   description: "One small, working AI project at a time: tools, then pipelines, then agents. Each one runs on this site.",
+  alternates: { canonical: "/builds" },
 };
 
 export default function BuildsPage() {
   return (
     <Container className="pb-24 pt-32">
       <SectionHeader
+        as="h1"
         index="BUILDS"
         title="Daily AI builds"
         lede="One small, working project at a time, shipped to this site the day it is built. Tools first, then pipelines, then agents."

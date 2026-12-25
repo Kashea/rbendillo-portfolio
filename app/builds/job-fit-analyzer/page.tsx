@@ -7,7 +7,11 @@ import { JobFitAnalyzer } from "@/components/builds/job-fit-analyzer";
 
 const build = builds.find((b) => b.slug === "job-fit-analyzer")!;
 
-export const metadata: Metadata = { title: build.title, description: build.summary };
+export const metadata: Metadata = {
+  title: build.title,
+  description: build.summary,
+  alternates: { canonical: `/builds/${build.slug}` },
+};
 
 export default function JobFitPage() {
   return (

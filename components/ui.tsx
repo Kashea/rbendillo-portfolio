@@ -14,11 +14,13 @@ export function SectionHeader({
   title,
   lede,
   figure,
+  as: Heading = "h2",
 }: {
   index: string;
   title: React.ReactNode;
   lede?: string;
   figure?: React.ReactNode; // a line figure that shows what the section is about
+  as?: "h1" | "h2"; // h1 when this header names the whole page
 }) {
   if (figure)
     return (
@@ -27,7 +29,7 @@ export function SectionHeader({
           <p className="label mb-4">
             <span className="text-accent">{index}</span> <span aria-hidden>/</span>
           </p>
-          <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">{title}</h2>
+          <Heading className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">{title}</Heading>
           {lede && <p className="mt-6 max-w-[52ch] text-muted">{lede}</p>}
         </div>
         <div className="line-figure mx-auto w-full max-w-[24rem] md:col-span-5">{figure}</div>
@@ -39,7 +41,7 @@ export function SectionHeader({
         <p className="label mb-4">
           <span className="text-accent">{index}</span> <span aria-hidden>/</span>
         </p>
-        <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">{title}</h2>
+        <Heading className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">{title}</Heading>
       </div>
       {lede && <p className="text-muted md:col-span-5 md:pb-2">{lede}</p>}
     </div>

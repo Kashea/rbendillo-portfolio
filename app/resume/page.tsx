@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
 import { earlier, education, experience, resume, site } from "@/lib/content";
+import { resumeLd } from "@/lib/structured-data";
+import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   title: "Résumé",
   description: `${site.name}, ${site.role}. One-page résumé with experience, projects and skills.`,
+  alternates: { canonical: "/resume" },
 };
 
 const years = (d: string) => d.replace("—", "to");
@@ -31,6 +34,7 @@ function Bullets({ items }: { items: string[] }) {
 export default function ResumePage() {
   return (
     <div className="px-4 pb-16 pt-24 print:p-0">
+      <JsonLd data={resumeLd} />
       <div className="mx-auto mb-4 flex max-w-[210mm] justify-end print:hidden">
         <a
           href={site.cv}

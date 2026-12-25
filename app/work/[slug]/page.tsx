@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { caseStudies } from "@/lib/content";
+import { caseStudyLd } from "@/lib/structured-data";
+import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Chip, Container } from "@/components/ui";
 import { ProjectVisual, Screenshot } from "@/components/covers";
 import { FadeIn, Reveal } from "@/components/motion";
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = caseStudies.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.summary };
+  return { title: p.title, description: p.summary, alternates: { canonical: `/work/${p.slug}` } };
 }
 
 // params is URL data: read it inside Suspense so the shell stays instant.
@@ -40,6 +42,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <article className="pb-24 pt-32">
+      <JsonLd data={caseStudyLd(p)} />
       <Container>
         <Link href="/#work" className="label inline-flex items-center gap-2 hover:text-fg">
           <ArrowLeft size={14} aria-hidden /> All work

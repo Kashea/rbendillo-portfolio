@@ -12,12 +12,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/module/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const alternates = { canonical: `/module/${slug}` };
   if (slug === "protocol") {
-    return { title: "The Peregrine Protocol", description: "Five stages every build goes through, from first map to the audit trail." };
+    return { alternates, title: "The Peregrine Protocol", description: "Five stages every build goes through, from first map to the audit trail." };
   }
   const m = modules.find((x) => x.slug === slug);
   if (!m) return {};
-  return { title: m.title, description: m.summary };
+  return { alternates, title: m.title, description: m.summary };
 }
 
 // A shareable address for every console module. It renders the same console with that module open.
