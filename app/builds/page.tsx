@@ -24,6 +24,10 @@ export default function BuildsPage() {
         title="Daily AI builds"
         lede="One small, working project at a time, shipped to this site the day it is built. Tools first, then pipelines, then agents."
       />
+      <p className="mb-10 max-w-[68ch]">
+        Each build is small enough to finish and real enough to use. The first, Job Fit Analyzer, compares a CV with a job ad and shows where the gaps are. Its basic scoring runs in your browser, with no
+        AI needed. Every build also lists its limits, so you know what it can&apos;t do.
+      </p>
       <ul className="grid gap-4">
         {builds.map((b) => (
           <li key={b.slug}>

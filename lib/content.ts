@@ -511,6 +511,7 @@ export type Module = {
   name: string; // short dial label
   title: string;
   summary: string;
+  story?: string; // how it went in practice, retold from the case studies
   proof: string[];
   stack: string[];
   work: string[]; // project slugs
@@ -525,6 +526,8 @@ export const modules: Module[] = [
     title: "AI automation with a human on the trigger",
     summary:
       "Workflows where AI prepares the work and a person approves it. Every result carries a confidence and a risk score, and anything uncertain stops for a human.",
+    story:
+      "An AI draft is useful right up to the moment a wrong one reaches a client. So every result here carries two scores: how sure the AI is, and how much damage a mistake would do. Low-risk items it's sure about move quickly. Anything else stops at a person, who can edit it, approve it or block it. That adds waiting time, so I only stop what truly needs a look. Checking everything would just move the bottleneck.",
     proof: [
       "Approval workflows in n8n with Claude and Power Automate",
       "Edit, approve or block from Microsoft Teams, with every decision logged",
@@ -540,6 +543,8 @@ export const modules: Module[] = [
     title: "Agents and orchestration",
     summary:
       "Multi-step automations with success and error paths designed up front, and a human handoff built in rather than bolted on.",
+    story:
+      "On Rigsafe, a daily chain pulls in field, form, mail and file data, checks it and reports on it. The hard part is what happens when a step fails. Every step has an error path, and the chain fails loudly instead of reporting half a success. It finishes by checking the whole result, not just that each step ran. I used n8n so the operations team can see every run. The catch is that visual workflows drift, so the reports come from tested scripts.",
     proof: [
       "27 n8n integration workflows on one live client platform",
       "Teams-based AI chat intelligence",
@@ -555,6 +560,8 @@ export const modules: Module[] = [
     title: "LLMs, grounded",
     summary:
       "The model writes; code does the maths. Figures come from the system of record, and answers are designed to cite where they came from.",
+    story:
+      "Rigsafe's CRM doesn't call an AI model yet, on purpose. A model repeats whatever the system gets wrong, and does it convincingly, so I fixed the data first. In the AI layer I've designed, the model can only look things up. Code works out every figure, and answers cite their source. Until then, the chat is a simple keyword engine, and it says so.",
     proof: [
       "Claude in Teams chat-intelligence workflows",
       "Figures computed in code, never by the model",
@@ -569,6 +576,8 @@ export const modules: Module[] = [
     name: "Tests & Evals",
     title: "Ops and evaluation",
     summary: "Ship fast because it is safe: nothing deploys unless every test suite passes, and every release can be rolled back.",
+    story:
+      "A workflow shouldn't mark its own homework. On Rigsafe, 40 automated test suites run before a change ships, and all of them must pass. A separate check then reads the results from outside the workflow engine. For the day something still goes wrong, the release and rollback steps are already written down.",
     proof: [
       "40 automated test suites gate every deploy",
       "Independent read-back from outside the workflow engine",
@@ -583,6 +592,8 @@ export const modules: Module[] = [
     name: "Safety",
     title: "Safety and governance",
     summary: "Unconfirmed data never gets guessed, every write is checked on the server, and the record of who changed what cannot be quietly edited.",
+    story:
+      "When Rigsafe imports a figure it can't confirm, it doesn't guess. The row waits in a review queue for a person, with a written procedure for clearing it. Every change records who made it and when, in a log that shows tampering. If two people edit the same record, the out-of-date save is rejected instead of overwriting newer work. And a person approves every outgoing email.",
     proof: [
       "Risk gates with approve or block, and audit states",
       "Unconfirmed rows held in a review queue for a person",
@@ -613,6 +624,8 @@ export const modules: Module[] = [
     name: "Data & APIs",
     title: "Data and integrations",
     summary: "Messy spreadsheets, mailboxes and forms turned into one trusted record, with anything uncertain sent to a person.",
+    story:
+      "Before Rigsafe, tenders, pricing and forecasts lived across spreadsheets and separate systems. Nobody had one view of what was waiting or overdue. I moved that data into one platform covering seven business areas. The source systems stay in charge: data is pulled in, tidied and checked before anyone relies on it. Anything that fails the check goes to a person.",
     proof: [
       "Client spreadsheets migrated into the CRM with a review queue",
       "Mail, files, forms and field data pulled in through APIs, then normalised and verified",
@@ -628,6 +641,8 @@ export const modules: Module[] = [
     title: "Teaching AI engineering in public",
     summary:
       "A free daily lesson for aspiring AI engineers: one real interview question, explained in plain English, with a free resource to practise on.",
+    story:
+      "Each lesson takes one real interview question and answers it in plain English. “Where does a RAG pipeline break?” “When is an agent the wrong call?” “How do you defend against prompt injection?” Every lesson links a free GitHub resource, so you can practise the idea instead of just hearing it.",
     proof: [
       "Daily AI engineering lesson reels on the Rival Peregrine Page",
       "A 100-day series built around real interview questions",

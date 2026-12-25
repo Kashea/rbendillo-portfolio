@@ -156,6 +156,8 @@ function ModulePanel({ open, select, heading: Heading }: { open: string; select:
         </div>
       </div>
 
+      {m?.story && <p className="mt-6 max-w-[68ch]">{m.story}</p>}
+
       <ul className="mt-6 border-t border-border">
         {m
           ? m.proof.map((x) => (
