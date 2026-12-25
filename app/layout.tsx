@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Ross Bendillo — ${site.role} | Rival Peregrine`,
+    default: `Ross Bendillo — ${site.role}`,
     template: `%s | ${site.short}`,
   },
   description:
