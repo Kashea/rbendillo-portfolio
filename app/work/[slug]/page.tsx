@@ -54,21 +54,24 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
             <h1 className="font-serif text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.02] tracking-[-0.03em]">{p.title}</h1>
             <p className="mt-6 max-w-[60ch] text-lg text-muted">{p.summary}</p>
           </div>
-          <dl className="grid h-fit grid-cols-2 gap-6 border-t border-border pt-6 lg:col-span-4 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <div>
-              <dt className="label">Role</dt>
-              <dd className="mt-1">{p.role}</dd>
-            </div>
-            <div>
-              <dt className="label">Year</dt>
-              <dd className="mt-1">{p.year}</dd>
-            </div>
-            {p.status && (
+          <div className="grid h-fit gap-6 border-t border-border pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <dl className="grid grid-cols-2 gap-6 lg:grid-cols-1">
               <div>
-                <dt className="label">Status</dt>
-                <dd className="mt-1 text-accent">{p.status}</dd>
+                <dt className="label">Role</dt>
+                <dd className="mt-1">{p.role}</dd>
               </div>
-            )}
+              <div>
+                <dt className="label">Year</dt>
+                <dd className="mt-1">{p.year}</dd>
+              </div>
+              {p.status && (
+                <div>
+                  <dt className="label">Status</dt>
+                  <dd className="mt-1 text-accent">{p.status}</dd>
+                </div>
+              )}
+            </dl>
+            {/* A link is not a term and its value, so it sits outside the list. */}
             {p.url && (
               <div>
                 <ButtonLink href={p.url} variant="secondary" external>
@@ -76,7 +79,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
                 </ButtonLink>
               </div>
             )}
-          </dl>
+          </div>
         </FadeIn>
 
         <FadeIn

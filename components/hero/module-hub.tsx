@@ -103,7 +103,7 @@ export function ModuleHub({ onOpen }: { onOpen: (slug: string) => void }) {
         ))}
 
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- SVG link; the click opens in place */}
-        <a href="/module/protocol" onClick={open("protocol")} aria-label="Open the Peregrine Protocol" className="mh-item mh-core">
+        <a href="/module/protocol" onClick={open("protocol")} aria-label="The Protocol: five stages every build goes through" className="mh-item mh-core">
           <path d={hub.outline} className="mh-plate" />
           <path d={hub.edges} className="mh-edge" />
           <g transform={`translate(0 -16) ${onPlane} rotate(-45) scale(0.145) translate(-256 -262)`}>

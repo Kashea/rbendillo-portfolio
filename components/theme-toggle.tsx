@@ -30,7 +30,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle dark mode"
+      // Starts with the visible words, so voice control can find it. The words are hidden on small screens.
+      aria-label="Rival Mode, dark theme"
       aria-pressed={dark}
       title="Rival Mode"
       className={cn(
